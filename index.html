@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- saved from url=(0034)https://kimgiseoung.github.io/kkk/ -->
-<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>로또번호 행운제조기</title>
   <style>
     body { margin:0; font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:#18120a; color:#fffdf5; display:flex; justify-content:center; align-items:center; min-height:100vh; }
@@ -77,36 +77,36 @@
 </head>
 <body>
   <div class="frame">
-    <section id="stage-auto" class="stage dark-stage">
+    <section id="stage-auto" class="stage dark-stage active">
       <div style="font-weight:700;">1 / 2 · 자서전 《흙에서 나고, 흙을 재며》</div>
-      <img src="./로또번호 행운제조기_files/자서전.PNG" alt="자서전 표지" class="cover-img" onclick="showNovel()">
+      <img src="./자서전.PNG" alt="자서전 표지" class="cover-img" onclick="showNovel()" />
       <button class="btn-gold" onclick="showNovel()">🍀 로또 클릭</button>
     </section>
 
     <section id="stage-novel" class="stage dark-stage" onclick="openLotto()">
       <div style="font-weight:700;">2 / 2 · 장편소설 《대체로 맑음, 간혹 안개》</div>
-      <img src="./로또번호 행운제조기_files/소설-1.PNG" alt="소설 표지" class="cover-img" onclick="event.stopPropagation(); openLotto();">
+      <img src="./소설-1.PNG" alt="소설 표지" class="cover-img" onclick="event.stopPropagation(); openLotto();" />
       <button class="btn-gold" onclick="event.stopPropagation(); openLotto();">🍀 소설 화면 클릭 → 로또번호 행운제조기 실행</button>
     </section>
 
-    <section id="stage-lotto" class="stage active">
+    <section id="stage-lotto" class="stage">
       <div>
         <div class="header">
           <div class="header-left">
             <h1 class="title">🍀 로또번호 행운제조기</h1>
-            <div id="countdown" class="timer">역카운트: 7초 후 처음으로 재시작</div>
+            <div id="countdown" class="timer">역카운트: 50초 후 처음으로 재시작</div>
             <div class="lucky-callout" aria-live="polite">
               <div class="lucky-text">✨ 여러분 !!   행운 짱 !! ✨</div>
             </div>
           </div>
-          <img src="./로또번호 행운제조기_files/KIMGI.jpg" alt="KIMGI" class="avatar" onerror="this.style.display='none'">
+          <img src="./KIMGI.jpg" alt="KIMGI" class="avatar" onerror="this.style.display='none'" />
         </div>
-        <div class="banner">★ ★ ★<br>공식 행운 모델</div>
+        <div class="banner">★ ★ ★<br/>공식 행운 모델</div>
         <label style="display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:8px;">
-          <input type="checkbox" id="useFixed" checked="" onchange="generateFive()">
+          <input type="checkbox" id="useFixed" checked onchange="generateFive()" />
           고정수 포함 (18, 27, 38)
         </label>
-        <div id="results" class="card"><div class="row"><strong style="color:#5c3d08;">A게임</strong><div class="balls"><span class="ball" style="background:#2a7be4;color:#ffffff;">16</span><span class="ball" style="background:#2a7be4;color:#ffffff;">18</span><span class="ball" style="background:#e84545;color:#ffffff;">27</span><span class="ball" style="background:#8d96a0;color:#ffffff;">38</span><span class="ball" style="background:#1f9d55;color:#ffffff;">42</span><span class="ball" style="background:#1f9d55;color:#ffffff;">45</span></div></div><div class="row"><strong style="color:#5c3d08;">B게임</strong><div class="balls"><span class="ball" style="background:#fbc400;color:#1f2937;">9</span><span class="ball" style="background:#2a7be4;color:#ffffff;">18</span><span class="ball" style="background:#e84545;color:#ffffff;">27</span><span class="ball" style="background:#e84545;color:#ffffff;">30</span><span class="ball" style="background:#8d96a0;color:#ffffff;">34</span><span class="ball" style="background:#8d96a0;color:#ffffff;">38</span></div></div><div class="row"><strong style="color:#5c3d08;">C게임</strong><div class="balls"><span class="ball" style="background:#fbc400;color:#1f2937;">6</span><span class="ball" style="background:#fbc400;color:#1f2937;">7</span><span class="ball" style="background:#2a7be4;color:#ffffff;">18</span><span class="ball" style="background:#e84545;color:#ffffff;">26</span><span class="ball" style="background:#e84545;color:#ffffff;">27</span><span class="ball" style="background:#8d96a0;color:#ffffff;">38</span></div></div><div class="row"><strong style="color:#5c3d08;">D게임</strong><div class="balls"><span class="ball" style="background:#2a7be4;color:#ffffff;">18</span><span class="ball" style="background:#e84545;color:#ffffff;">27</span><span class="ball" style="background:#e84545;color:#ffffff;">28</span><span class="ball" style="background:#8d96a0;color:#ffffff;">33</span><span class="ball" style="background:#8d96a0;color:#ffffff;">38</span><span class="ball" style="background:#1f9d55;color:#ffffff;">45</span></div></div><div class="row"><strong style="color:#5c3d08;">E게임</strong><div class="balls"><span class="ball" style="background:#fbc400;color:#1f2937;">7</span><span class="ball" style="background:#2a7be4;color:#ffffff;">18</span><span class="ball" style="background:#e84545;color:#ffffff;">25</span><span class="ball" style="background:#e84545;color:#ffffff;">27</span><span class="ball" style="background:#8d96a0;color:#ffffff;">38</span><span class="ball" style="background:#1f9d55;color:#ffffff;">44</span></div></div></div>
+        <div id="results" class="card"></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
         <button class="btn-gold" onclick="generateFive()">행운 번호 5게임 추첨</button>
@@ -191,5 +191,5 @@
       alert("추첨 번호가 복사되었습니다. 카카오톡에 붙여넣기 하세요!");
     }
   </script>
-
-</body></html>
+</body>
+</html>
