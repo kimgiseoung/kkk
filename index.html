@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로또번호 행운제조기</title>
+  <style>
+    body { margin:0; font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:#18120a; color:#fffdf5; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+    .frame { width:100%; max-width:430px; min-height:680px; background:#fffdf5; color:#2b1a03; border-radius:24px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.35); display:flex; flex-direction:column; }
+    .stage { display:none; flex:1; flex-direction:column; justify-content:space-between; padding:18px; }
+    .stage.active { display:flex; }
+    .dark-stage { background:#18120a; color:#ffe794; text-align:center; }
+    .cover-img { width:100%; max-height:490px; object-fit:contain; margin:10px auto; cursor:pointer; }
+    .btn-gold { width:100%; padding:12px; border:2px solid #c18312; border-radius:12px; background:linear-gradient(180deg,#ffe588 0%,#e9b533 60%,#cf9218 100%); color:#2b1a03; font-size:15px; font-weight:800; cursor:pointer; }
+    .header { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .title { font-size:20px; font-weight:900; color:#8c5c12; margin:0; }
+    .timer { font-size:12px; font-weight:700; color:#8c6b29; margin-top:4px; }
+    .avatar { width:60px; height:60px; object-fit:cover; border-radius:10px; border:2px solid #e7c66b; }
+    .banner { margin:12px 0; padding:12px; border-radius:14px; background:#7a551c; border:2px solid #e7c66b; color:#ffe794; text-align:center; font-weight:800; }
+    .card { background:#fbf3dc; border:1px solid #dfc070; border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .row { background:#fffef9; border:1px solid #ead6a3; border-radius:10px; padding:8px 10px; display:flex; align-items:center; justify-content:space-between; }
+    .balls { display:flex; gap:6px; }
+    .ball { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; border:1px solid #b88416; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <section id="stage-auto" class="stage dark-stage active">
+      <div style="font-weight:700;">1 / 2 · 자서전 《흙에서 나고, 흙을 재며》</div>
+      <img src="./자서전.PNG" alt="자서전 표지" class="cover-img" onclick="showNovel()" />
+      <button class="btn-gold" onclick="showNovel()">🍀 로또 클릭</button>
+    </section>
+
+    <section id="stage-novel" class="stage dark-stage" onclick="openLotto()">
+      <div style="font-weight:700;">2 / 2 · 장편소설 《대체로 맑음, 간혹 안개》</div>
+      <img src="./소설-1.PNG" alt="소설 표지" class="cover-img" onclick="event.stopPropagation(); openLotto();" />
+      <button class="btn-gold" onclick="event.stopPropagation(); openLotto();">🍀 소설 화면 클릭 → 로또번호 행운제조기 실행</button>
+    </section>
+
+    <section id="stage-lotto" class="stage">
+      <div>
+        <div class="header">
+          <div>
+            <h1 class="title">🍀 로또번호 행운제조기</h1>
+            <div id="countdown" class="timer">역카운트: 5, 4, 3, 2, 1 (처음으로 재시작)</div>
+          </div>
+          <img src="./KIMGI.jpg" alt="KIMGI" class="avatar" onerror="this.style.display='none'" />
+        </div>
+        <div class="banner">★ ★ ★<br/>공식 행운 모델</div>
+        <label style="display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:8px;">
+          <input type="checkbox" id="useFixed" checked onchange="generateFive()" />
+          고정수 포함 (18, 27, 38)
+        </label>
+        <div id="results" class="card"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <button class="btn-gold" onclick="generateFive()">행운 번호 5게임 추첨</button>
+        <button class="btn-gold" style="background:#f7e5b2;font-size:13px;" onclick="copyResults()">번호 복사하기 (카톡 공유용)</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const HOT_FIXED = [18, 27, 38];
+    const AUTO_RESET_SECONDS = 5;
+    let remaining = AUTO_RESET_SECONDS, timerId = null, lastGames = [];
+
+    function setStage(id) {
+      document.querySelectorAll(".stage").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+    function showNovel() { clearInterval(timerId); setStage("stage-novel"); }
+    function openLotto() { clearInterval(timerId); setStage("stage-lotto"); generateFive(); startCountdown(); }
+
+    function ballColor(n) {
+      if (n <= 10) return ["#fbc400", "#1f2937"];
+      if (n <= 20) return ["#2a7be4", "#ffffff"];
+      if (n <= 30) return ["#e84545", "#ffffff"];
+      if (n <= 40) return ["#8d96a0", "#ffffff"];
+      return ["#1f9d55", "#ffffff"];
+    }
+
+    function pickGame(useFixed) {
+      const pool = Array.from({length:45}, (_,i) => i+1);
+      if (!useFixed) {
+        for (let i=pool.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+        return pool.slice(0,6).sort((a,b)=>a-b);
+      }
+      const rest = pool.filter(n => !HOT_FIXED.includes(n));
+      for (let i=rest.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; }
+      return [...HOT_FIXED, ...rest.slice(0,3)].sort((a,b)=>a-b);
+    }
+
+    function generateFive() {
+      const useFixed = document.getElementById("useFixed").checked;
+      const labels = ["A","B","C","D","E"];
+      lastGames = labels.map(() => pickGame(useFixed));
+      const container = document.getElementById("results");
+      container.innerHTML = "";
+      labels.forEach((lbl, idx) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        const ballsHtml = lastGames[idx].map(n => {
+          const [bg, fg] = ballColor(n);
+          return `<span class="ball" style="background:${bg};color:${fg};">${n}</span>`;
+        }).join("");
+        row.innerHTML = `<strong style="color:#5c3d08;">${lbl}게임</strong><div class="balls">${ballsHtml}</div>`;
+        container.appendChild(row);
+      });
+    }
+
+    function renderCountdown() {
+      const seq = [];
+      for (let i=remaining;i>=1;i--) seq.push(i);
+      document.getElementById("countdown").textContent = `역카운트: ${seq.join(", ")} (처음으로 재시작)`;
+    }
+
+    function startCountdown() {
+      remaining = AUTO_RESET_SECONDS;
+      renderCountdown();
+      timerId = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(timerId);
+          document.getElementById("useFixed").checked = true;
+          setStage("stage-auto");
+          return;
+        }
+        renderCountdown();
+      }, 1000);
+    }
+
+    function copyResults() {
+      const labels = ["A","B","C","D","E"];
+      const lines = ["🍀 로또번호 행운제조기 추첨 번호"];
+      lastGames.forEach((nums, i) => lines.push(`${labels[i]}게임: ` + nums.map(n=>String(n).padStart(2,"0")).join(", ")));
+      navigator.clipboard?.writeText(lines.join("\n"));
+      alert("추첨 번호가 복사되었습니다. 카카오톡에 붙여넣기 하세요!");
+    }
+  </script>
+</body>
+</html>
+```[cite: 12]
+
+### 이미지 파일 체크
+* 저장소 루트에 `자서전.PNG`, `소설-1.PNG`, `KIMGI.jpg`가 함께 올라가 있어야 화면에 그림이 나옵니다[cite: 3, 4, 7, 12].
+* `index.py`는 GitHub Pages 실행에는 쓰이지 않으므로, 나중에 PC용으로 관리할 때만 참고하시면 됩니다[cite: 12, 16, 17, 18].
